@@ -1,0 +1,23 @@
+[project]
+name = "askdash"
+version = "0.1.0"
+description = "Ask Dash: a local org knowledge assistant (RAG)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "ollama>=0.6.5",
+    "pypdf>=7.4.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[project.scripts]
+askdash = "askdash.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
