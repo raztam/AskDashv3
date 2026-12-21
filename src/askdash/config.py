@@ -33,7 +33,13 @@ EMBED_QUERY_PREFIX = "search_query: "
 # --- Paths ------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = Path(os.getenv("ASKDASH_DOCS_DIR", PROJECT_ROOT / "data" / "docs"))
-INDEX_DIR = Path(os.getenv("ASKDASH_INDEX_DIR", PROJECT_ROOT / "data" / "index"))
+
+# --- Vector database ----------------------------------------------------------
+# Postgres with pgvector, from docker-compose.yml (`docker compose up -d`).
+# "postgresql+psycopg" = SQLAlchemy URL for the psycopg 3 driver.
+DATABASE_URL = os.getenv(
+    "ASKDASH_DATABASE_URL", "postgresql+psycopg://askdash:askdash@localhost:5433/askdash"
+)
 
 # File types the loader should read.
 SUPPORTED_EXTENSIONS = {".md", ".txt", ".pdf"}

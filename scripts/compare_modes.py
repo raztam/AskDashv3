@@ -44,7 +44,7 @@ OUT_DIR = Path(__file__).resolve().parents[1] / "eval"
 
 def load():
     """Returns (anything retrieve() needs, every chunk in the index as a dict)."""
-    vector_store = store.load_index(config.INDEX_DIR)
+    vector_store = store.load_index()
     retrievers = {m: hybrid.build_retriever(m, vector_store, top_k=TOP_K) for m in SEARCH_MODES}
     return retrievers, [as_chunk(d) for d in store.all_chunks(vector_store)]
 

@@ -1,0 +1,25 @@
+# Local Postgres with the pgvector extension, for AskDash's vector store.
+#   docker compose up -d     start it (data survives restarts, in the askdash-pgdata volume)
+#   docker compose down      stop it (add -v to also delete the data)
+#
+# The password is only for this local container, and the port is bound to
+# 127.0.0.1 so nothing outside this machine can connect.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: askdash
+      POSTGRES_PASSWORD: askdash
+      POSTGRES_DB: askdash
+    ports:
+      - "127.0.0.1:5433:5432"   # 5433 on this machine: 5432 is often taken by another Postgres
+    volumes:
+      - askdash-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U askdash -d askdash"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  askdash-pgdata:

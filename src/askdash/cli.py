@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import ollama
+import sqlalchemy.exc
 
 from askdash import answer, chunker, config, hybrid, loader, store
 
@@ -35,13 +36,10 @@ def cmd_index(args: argparse.Namespace) -> int:
     chunks = chunker.chunk_documents(docs)
     print(f"Split into {len(chunks)} chunks")
 
-    # Step 3: Embed, into a vector store.
-    vector_store = store.build_vector_store(chunks)
-    print(f"Embedded with {config.EMBED_MODEL}")
-
-    # Step 4: Save.
-    store.save_index(vector_store, config.INDEX_DIR)
-    print(f"Saved index to {config.INDEX_DIR}")
+    # Steps 3 + 4: Embed every chunk and store it in Postgres.
+    store.build_index(chunks)
+    print(f"Embedded with {config.EMBED_MODEL} and stored in Postgres "
+          f"table {store.table_name()}")
     return 0
 
 
@@ -53,8 +51,8 @@ def cmd_ask(args: argparse.Namespace) -> int:
 
     # Step 4a: Load what `index` saved.
     try:
-        vector_store = store.load_index(config.INDEX_DIR)
-    except FileNotFoundError:
+        vector_store = store.load_index()
+    except store.IndexNotFoundError:
         print("error: no index found. Run `askdash index` first.", file=sys.stderr)
         return 1
 
@@ -118,6 +116,8 @@ def main() -> None:
         raise
     except ConnectionError:
         sys.exit(f"error: can't reach Ollama at {config.OLLAMA_HOST}. Is it running?")
+    except sqlalchemy.exc.OperationalError:
+        sys.exit("error: can't reach Postgres. Start it with: docker compose up -d")
 
 
 if __name__ == "__main__":

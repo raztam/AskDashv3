@@ -19,7 +19,7 @@ The pipeline is built on LangChain since week 2. The hand-written week 1 version
 | `src/askdash/loader.py` | Load .md / .txt / .pdf into Documents with source and page | `Document` |
 | `src/askdash/chunker.py` | Split into overlapping chunks | `RecursiveCharacterTextSplitter` |
 | `src/askdash/embedder.py` | Text to vectors via Ollama, with nomic task prefixes | `OllamaEmbeddings` (subclassed) |
-| `src/askdash/store.py` | Vector store, saved to `data/index/` | `InMemoryVectorStore` |
+| `src/askdash/store.py` | Vector store: Postgres + pgvector (HNSW index), one table per embedding model | `PGVectorStore` (langchain-postgres) |
 | `src/askdash/keyword_search.py` | BM25 keyword search (bm25s) | custom `BaseRetriever` |
 | `src/askdash/hybrid.py` | Retriever per mode: semantic, keyword, hybrid (RRF) | `EnsembleRetriever` |
 | `src/askdash/answer.py` | Prompt with numbered chunks, answer with citations | `ChatPromptTemplate \| ChatOllama \| StrOutputParser` |
@@ -42,5 +42,7 @@ Put your documents in `data/docs/`.
 ```bash
 uv sync
 ollama pull nomic-embed-text   # embedding model (~274 MB)
+docker compose up -d           # Postgres + pgvector on localhost:5433
+uv run askdash index
 uv run pytest
 ```
