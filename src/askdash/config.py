@@ -47,3 +47,15 @@ CHUNK_OVERLAP = int(os.getenv("ASKDASH_CHUNK_OVERLAP", "150"))
 # --- Retrieval --------------------------------------------------------------
 # How many chunks to put in the prompt.
 TOP_K = int(os.getenv("ASKDASH_TOP_K", "4"))
+
+# How to find chunks: "semantic" (embeddings), "keyword" (BM25), or "hybrid"
+# (both, merged with Reciprocal Rank Fusion).
+SEARCH_MODE = os.getenv("ASKDASH_SEARCH_MODE", "hybrid")
+
+# In hybrid mode, how many results each search hands to the fusion step.
+# More than TOP_K, so a chunk ranked 6th by one search can still win overall.
+SEARCH_CANDIDATES = int(os.getenv("ASKDASH_SEARCH_CANDIDATES", "20"))
+
+# The k in RRF's 1 / (k + rank). 60 is the value from the original paper:
+# larger k flattens the gap between rank 1 and rank 10.
+RRF_K = int(os.getenv("ASKDASH_RRF_K", "60"))

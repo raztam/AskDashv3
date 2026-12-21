@@ -13,7 +13,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from askdash import answer, chunker, config, embedder, loader, store
+from askdash import answer, chunker, config, embedder, hybrid, loader, store
 
 
 def cmd_index(args: argparse.Namespace) -> int:
@@ -56,11 +56,11 @@ def cmd_ask(args: argparse.Namespace) -> int:
         print("error: no index found. Run `askdash index` first.", file=sys.stderr)
         return 1
 
-    # Step 3 (again): embed the question with the same model as the chunks.
-    query_vector = embedder.embed_query(args.question)
-
-    # Step 4b: Search. -> list of (chunk, score), best first
-    hits = store.search(query_vector, vectors, chunks, top_k=args.top_k)
+    # Step 4b: Search -> list of (chunk, score), best first. Semantic search
+    # embeds the question, keyword search matches its words, hybrid does both.
+    hits = hybrid.search(
+        args.question, vectors, chunks, mode=args.mode, top_k=args.top_k
+    )
 
     # Step 5: Answer. -> (answer text, list of cited chunks)
     text, sources = answer.answer_question(args.question, hits)
@@ -96,6 +96,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ask.add_argument(
         "--no-rag", action="store_true",
         help="Ask the model directly, without searching the docs (to compare)",
+    )
+    p_ask.add_argument(
+        "--mode", choices=hybrid.MODES, default=config.SEARCH_MODE,
+        help=f"How to search the docs (default: {config.SEARCH_MODE})",
     )
     p_ask.set_defaults(func=cmd_ask)
 

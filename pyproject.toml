@@ -5,6 +5,7 @@ description = "Ask Dash: a local org knowledge assistant (RAG)"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "bm25s>=0.3.17",
     "numpy>=2.5.5",
     "ollama>=0.6.5",
     "pypdf>=7.4.2",
