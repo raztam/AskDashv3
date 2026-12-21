@@ -1,0 +1,23 @@
+Lumen Freight all-hands, December 3, 2026. Transcript (auto-generated, lightly edited)
+
+[Ruth Adler, CEO]: Okay, I think everyone's in. Hi Austin, hi Berlin, hi Tel Aviv. We've got thirty minutes, let's go.
+
+[Ruth]: First, numbers. We closed Q3 with 412 paying customers, up from 350 at the start of the year. Net revenue retention is 118 percent. Churn is mostly Starter customers with under ten vehicles, which, honestly, is fine.
+
+[Ruth]: Second, people news. Dana Mizrahi is moving up to VP of Engineering starting January first. Huge congrats, Dana. Omer Levi, who's been leading the routing team, takes over as Head of Platform on the same day. So from January, when the runbook says call the Head of Platform, that means Omer.
+
+[Dana Mizrahi]: Thanks Ruth. I'll still be around, just, uh, please don't call me at 3am anymore. (laughter)
+
+[Ruth]: Third, offices. We signed a lease in Lisbon. It opens in April 2027 with about 15 people in support and sales for European customers. Berlin stays our EU engineering hub.
+
+[Ruth]: Last thing. A few people asked about the learning budget for next year. The amount stays the same. What changes is that conference travel, so flights and hotels, now comes out of the travel budget, not your learning budget. The ticket itself is still learning budget. So it goes further.
+
+[Question from Berlin]: Is the hybrid policy changing?
+
+[Ruth]: No. Two office days minimum, teams decide which ones. Nothing planned for 2027.
+
+[Question from Tel Aviv]: Any update on the free trial change?
+
+[Lena Stern]: Yeah, it slipped. The pricing page is done but billing needs one more change, so the 21-day trial starts February 1 instead of January 1.
+
+[Ruth]: Okay, that's time. Thanks everyone.

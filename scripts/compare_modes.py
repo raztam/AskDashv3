@@ -1,20 +1,27 @@
 """Run every sample question through every search mode and score the results.
 
-    uv run python scripts/compare_modes.py [label]
+    uv run python scripts/compare_modes.py [label] [--retrieval-only]
 
 Writes eval/<label>.md (a readable report) and eval/<label>.json (every answer
 and retrieved chunk, for comparing runs later). The label defaults to
-"baseline".
+"baseline". --retrieval-only skips the LLM: it scores search alone, in seconds.
 
-Two scores per question:
-  retrieval  rank of the first chunk from the expected document in the top-k
-             (hit@k and MRR). Not scored for no-RAG or the "not in the docs"
-             question.
-  answer     every expected fact appears in the answer (a regex check: crude,
-             so read the answers in the JSON before trusting a score).
+Retrieval is scored per chunk. A chunk is relevant when its text matches the
+question's `evidence` regex, i.e. it contains the answer. Labelling by text,
+not by chunk number, keeps the labels valid when chunking changes.
+  MAP@K   mean over questions of average precision in the top K
+          (see askdash/metrics.py): rewards ranking ALL relevant chunks high
+  MRR     mean of 1 / rank of the first relevant chunk
+  Hit@1   first result is relevant;  Hit@K: any relevant chunk in the top K
+The "not in the docs" question has no relevant chunks, so it isn't in these.
 
-To compare another pipeline (e.g. LangChain), keep QUESTIONS as they are and
-change retrieve() and generate() to call it.
+Answers are scored by checking that every expected fact appears in the answer
+(a regex check: crude, so read the answers in the JSON before trusting one).
+
+The questions and their relevance labels are in eval_questions.py.
+
+To compare another pipeline (e.g. LangChain), keep the questions as they are
+and change load(), retrieve() and generate() to call it.
 """
 
 import json
@@ -24,39 +31,19 @@ import time
 from pathlib import Path
 
 from askdash import answer, config, hybrid, store
+from askdash.metrics import average_precision, mean, reciprocal_rank
+from eval_questions import QUESTIONS
 
 TOP_K = config.TOP_K
-MODES = ["hybrid", "semantic", "keyword", "no-rag"]
+SEARCH_MODES = ["hybrid", "semantic", "keyword"]
 OUT_DIR = Path(__file__).resolve().parents[1] / "eval"
 
-# From data/sample-questions.md.
-# sources: any of these documents counts as a retrieval hit ([] = not in the docs).
-# facts: regexes that must ALL match the answer (case-insensitive).
-QUESTIONS = [
-    ("How many PTO days do I get?", ["employee-handbook"], [r"\b22\b", r"\b25\b"]),
-    ("How many unused vacation days can I carry over?", ["employee-handbook"],
-     [r"\b5\b|\bfive\b", r"march 31"]),
-    ("What's the hotel limit in London?", ["expense-policy"], [r"\$?300"]),
-    ("How long do I have to submit an expense?", ["expense-policy"], [r"\b30\b|thirty"]),
-    ("What's the yearly learning budget?", ["expense-policy"], [r"1,?200"]),
-    ("What do I need to set up on my first day?", ["onboarding-guide"], [r"okta"]),
-    ("How fast must I respond to a SEV1 page?", ["oncall-runbook"], [r"15 min"]),
-    ("When is a postmortem due?", ["oncall-runbook"], [r"5 business days|five business days"]),
-    ("What's the minimum password length?", ["it-security-policy"], [r"\b14\b"]),
-    ("Where is EU customer data stored?", ["product-faq"], [r"eu-central-1|frankfurt"]),
-    ("When is the security training deadline?", ["security-training.pdf"], [r"june 30"]),
-    ("What happens if I click a phishing simulation link?", ["security-training.pdf"],
-     [r"retake|redo|repeat", r"7 days|seven days"]),
-    ("How long is the free trial?", ["product-faq", "meeting-notes"], [r"\b14\b", r"\b21\b"]),
-    ("Who owns the rust optimizer migration?", ["meeting-notes"], [r"yoav"]),
-    ("Who do I escalate to if the secondary on-call doesn't answer?", ["oncall-runbook"],
-     [r"dana"]),
-    ("What's the dog policy in the office?", [],
-     [r"don'?t know|do not know|not (?:mention|cover|contain|includ|specif|provid|address)|no information"]),
-]
+def load():
+    return store.load_index(config.INDEX_DIR)
 
 
-def retrieve(question, mode, vectors, chunks):
+def retrieve(question, mode, index):
+    vectors, chunks = index
     return hybrid.search(question, vectors, chunks, mode=mode, top_k=TOP_K)
 
 
@@ -66,90 +53,123 @@ def generate(question, mode, hits):
     return answer.answer_question(question, hits)
 
 
-def first_hit_rank(hits, sources):
-    for rank, (chunk, _score) in enumerate(hits, start=1):
-        if any(s in chunk["source"] for s in sources):
-            return rank
-    return None
+def is_relevant(chunk, evidence):
+    return evidence is not None and re.search(evidence, chunk["text"], re.IGNORECASE) is not None
 
 
 def main() -> None:
-    label = sys.argv[1] if len(sys.argv) > 1 else "baseline"
-    vectors, chunks = store.load_index(config.INDEX_DIR)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    retrieval_only = "--retrieval-only" in sys.argv
+    label = args[0] if args else "baseline"
+    modes = SEARCH_MODES if retrieval_only else SEARCH_MODES + ["no-rag"]
+
+    index = load()
+    all_chunks = index[1]
+    # How many chunks in the whole index hold each answer: AP's denominator.
+    for item in QUESTIONS:
+        item["total_relevant"] = sum(is_relevant(c, item["evidence"]) for c in all_chunks)
+        if item["evidence"] and not item["total_relevant"]:
+            sys.exit(f"error: no chunk matches the evidence for {item['q']!r}")
+
     results = []
-
-    for qi, (question, sources, facts) in enumerate(QUESTIONS, start=1):
-        for mode in MODES:
+    for qi, item in enumerate(QUESTIONS, start=1):
+        for mode in modes:
             start = time.perf_counter()
-            hits = [] if mode == "no-rag" else retrieve(question, mode, vectors, chunks)
+            hits = [] if mode == "no-rag" else retrieve(item["q"], mode, index)
             retrieval_s = time.perf_counter() - start
-            text, cited = generate(question, mode, hits)
-            total_s = time.perf_counter() - start
+            flags = [is_relevant(c, item["evidence"]) for c, _ in hits]
 
-            scored = mode != "no-rag" and bool(sources)
-            rank = first_hit_rank(hits, sources) if scored else None
-            missing = [f for f in facts if not re.search(f, text, re.IGNORECASE)]
-            results.append({
-                "q": qi, "question": question, "mode": mode,
-                "rank": rank, "retrieval_scored": scored,
-                "correct": not missing, "missing_facts": missing,
-                "answer": text,
-                "retrieved": [{"source": c["source"], "page": c.get("page"),
-                               "score": round(s, 4)} for c, s in hits],
-                "cited": [c["source"] for c in cited],
-                "retrieval_s": round(retrieval_s, 3), "total_s": round(total_s, 2),
-            })
-            print(f"q{qi:<2} {mode:8} rank={rank or '-':<4} "
-                  f"correct={not missing!s:5} {total_s:5.1f}s", flush=True)
+            row = {"q": qi, "question": item["q"], "mode": mode,
+                   "total_relevant": item["total_relevant"],
+                   "retrieved": [{"source": c["source"], "page": c.get("page"),
+                                  "score": round(s, 4), "relevant": f}
+                                 for (c, s), f in zip(hits, flags)],
+                   "retrieval_s": round(retrieval_s, 3)}
+            if mode != "no-rag" and item["total_relevant"]:
+                row["ap"] = average_precision(flags, item["total_relevant"], TOP_K)
+                row["rr"] = reciprocal_rank(flags)
+                row["first_relevant"] = flags.index(True) + 1 if any(flags) else None
+
+            if not retrieval_only:
+                text, cited = generate(item["q"], mode, hits)
+                missing = [f for f in item["facts"] if not re.search(f, text, re.IGNORECASE)]
+                row.update({"correct": not missing, "missing_facts": missing,
+                            "answer": text, "cited": [c["source"] for c in cited],
+                            "total_s": round(time.perf_counter() - start, 2)})
+
+            results.append(row)
+            print(f"q{qi:<2} {mode:8} AP={row.get('ap', '-')!s:5.5} "
+                  f"correct={row.get('correct', '-')!s:5}", flush=True)
 
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / f"{label}.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
-    (OUT_DIR / f"{label}.md").write_text(report(label, results), encoding="utf-8")
+    (OUT_DIR / f"{label}.md").write_text(
+        report(label, results, modes, retrieval_only), encoding="utf-8")
     print(f"\nWrote {OUT_DIR / label}.md and .json")
 
 
-def report(label, results):
+def report(label, results, modes, retrieval_only):
+    scored_q = sum(1 for q in QUESTIONS if q["total_relevant"])
     lines = [
         f"# Search mode comparison: {label}",
         "",
         f"Chat model `{config.CHAT_MODEL}` (temperature {config.CHAT_TEMPERATURE}), "
         f"embeddings `{config.EMBED_MODEL}`, chunk size {config.CHUNK_SIZE}/"
-        f"{config.CHUNK_OVERLAP}, top-k {TOP_K}, RRF k {config.RRF_K}, "
-        f"{len(QUESTIONS)} questions from data/sample-questions.md.",
-        "",
-        "| Mode | Answers correct | Hit@1 | Hit@k | MRR | Avg retrieval | Avg total |",
-        "|---|---|---|---|---|---|---|",
+        f"{config.CHUNK_OVERLAP}, K = top-k = {TOP_K}, RRF k {config.RRF_K}. "
+        f"{len(QUESTIONS)} questions (scripts/eval_questions.py); retrieval metrics "
+        f"over the {scored_q} whose answer is in the docs.",
     ]
-    for mode in MODES:
-        rows = [r for r in results if r["mode"] == mode]
-        ranked = [r for r in rows if r["retrieval_scored"]]
-        correct = sum(r["correct"] for r in rows)
-        if ranked:
-            hit1 = sum(r["rank"] == 1 for r in ranked)
-            hitk = sum(r["rank"] is not None for r in ranked)
-            mrr = sum(1 / r["rank"] for r in ranked if r["rank"]) / len(ranked)
-            retr = f"{hit1}/{len(ranked)} | {hitk}/{len(ranked)} | {mrr:.3f}"
-        else:
-            retr = "- | - | -"
-        avg_r = sum(r["retrieval_s"] for r in rows) / len(rows)
-        avg_t = sum(r["total_s"] for r in rows) / len(rows)
-        lines.append(f"| {mode} | {correct}/{len(rows)} | {retr} | "
-                     f"{avg_r:.2f}s | {avg_t:.1f}s |")
+    for level in ["all", "easy", "hard"]:
+        qs = {i for i, q in enumerate(QUESTIONS, 1) if level in ("all", q["level"])}
+        lines += ["", f"## {level.capitalize()} questions ({len(qs)})", ""]
+        lines += summary_table([r for r in results if r["q"] in qs], modes, retrieval_only)
 
     lines += ["", "## Per question", "",
-              "Retrieval rank of the expected document (- = not found in top-k), "
-              "then ✓/✗ for the answer.", "",
-              "| # | Question | " + " | ".join(MODES) + " |",
-              "|---|---|" + "---|" * len(MODES)]
-    for qi, (question, _s, _f) in enumerate(QUESTIONS, start=1):
+              f"AP@{TOP_K}, with the relevant ranks in the top {TOP_K} "
+              "(e.g. `1,3`; `-` = none found). "
+              + ("" if retrieval_only else "Then ✓/✗ for the answer."),
+              "",
+              "| # | Level | Kind | Question | Relevant chunks | " + " | ".join(modes) + " |",
+              "|---|---|---|---|---|" + "---|" * len(modes)]
+    for qi, item in enumerate(QUESTIONS, start=1):
         cells = []
-        for mode in MODES:
+        for mode in modes:
             r = next(r for r in results if r["q"] == qi and r["mode"] == mode)
-            mark = "✓" if r["correct"] else "✗"
-            cells.append(f"{r['rank'] or '-'} {mark}" if r["retrieval_scored"] else mark)
-        lines.append(f"| {qi} | {question} | " + " | ".join(cells) + " |")
+            mark = "" if retrieval_only else (" ✓" if r["correct"] else " ✗")
+            if "ap" in r:
+                ranks = ",".join(str(i) for i, c in enumerate(r["retrieved"], 1)
+                                 if c["relevant"]) or "-"
+                cells.append(f"{r['ap']:.2f} ({ranks}){mark}")
+            else:
+                cells.append(mark.strip() or "-")
+        lines.append(f"| {qi} | {item['level']} | {item['kind']} | {item['q']} | "
+                     f"{item['total_relevant']} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
+
+
+def summary_table(results, modes, retrieval_only):
+    lines = [f"| Mode | MAP@{TOP_K} | MRR | Hit@1 | Hit@{TOP_K} | Answers correct | Avg retrieval | Avg total |",
+             "|---|---|---|---|---|---|---|---|"]
+    for mode in modes:
+        rows = [r for r in results if r["mode"] == mode]
+        ranked = [r for r in rows if "ap" in r]
+        if ranked:
+            hit1 = sum(r["first_relevant"] == 1 for r in ranked)
+            hitk = sum(r["first_relevant"] is not None for r in ranked)
+            retr = (f"{mean([r['ap'] for r in ranked]):.3f} | "
+                    f"{mean([r['rr'] for r in ranked]):.3f} | "
+                    f"{hit1}/{len(ranked)} | {hitk}/{len(ranked)}")
+        else:
+            retr = "- | - | - | -"
+        if retrieval_only:
+            ans, total = "-", "-"
+        else:
+            ans = f"{sum(r['correct'] for r in rows)}/{len(rows)}"
+            total = f"{mean([r['total_s'] for r in rows]):.1f}s"
+        lines.append(f"| {mode} | {retr} | {ans} | "
+                     f"{mean([r['retrieval_s'] for r in rows]):.2f}s | {total} |")
+    return lines
 
 
 if __name__ == "__main__":
