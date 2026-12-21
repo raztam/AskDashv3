@@ -1,65 +1,46 @@
-"""Hybrid search: run semantic and keyword search, merge them with RRF.
+"""Search: build the retriever for a mode. Every mode is a LangChain Runnable
+that takes the question and returns a list of Documents, best first.
 
-Cosine similarities (around 0.5-0.8) and BM25 scores (0 to 10+) are on
-different scales, so adding them up doesn't work. Reciprocal Rank Fusion
-ignores the scores and uses only each chunk's position in each list:
-
-    rrf_score(chunk) = sum over lists of  1 / (RRF_K + rank in that list)
-
-A chunk near the top of both lists wins. A chunk found by only one search
-still gets credit from that one.
+  semantic  the vector store as a retriever (cosine similarity)
+  keyword   BM25 (keyword_search.py)
+  hybrid    both, merged by LangChain's EnsembleRetriever with Reciprocal
+            Rank Fusion: each chunk scores weight / (RRF_K + rank) in every
+            list it appears in. With equal weights that ranks exactly like
+            the plain RRF the pre-LangChain version computed.
 """
 
-import numpy as np
+from langchain_classic.retrievers import EnsembleRetriever
+from langchain_core.documents import Document
+from langchain_core.runnables import Runnable, RunnableLambda
+from langchain_core.vectorstores import InMemoryVectorStore
 
-from askdash import config, embedder, store
-from askdash.keyword_search import keyword_search
+from askdash import config, store
+from askdash.keyword_search import BM25Retriever
 
 MODES = ("hybrid", "semantic", "keyword")
 
 
-def search(
-    question: str,
-    vectors: np.ndarray,
-    chunks: list[dict],
-    mode: str = config.SEARCH_MODE,
+def build_retriever(
+    mode: str,
+    vector_store: InMemoryVectorStore,
     top_k: int = config.TOP_K,
-) -> list[tuple[dict, float]]:
-    """Find the top_k chunks for a question. Returns (chunk, score), best first.
-
-    The score's meaning depends on the mode: cosine similarity, BM25 score,
-    or RRF score.
-    """
+) -> Runnable[str, list[Document]]:
     if mode == "semantic":
-        return store.search(embedder.embed_query(question), vectors, chunks, top_k)
+        return vector_store.as_retriever(search_kwargs={"k": top_k})
     if mode == "keyword":
-        return keyword_search(question, chunks, top_k)
+        return BM25Retriever(docs=store.all_chunks(vector_store), k=top_k)
     if mode == "hybrid":
+        # Each search hands more than top_k candidates to the fusion step, so
+        # a chunk ranked 6th by one search can still win overall.
         n = max(config.SEARCH_CANDIDATES, top_k)
-        semantic = store.search(embedder.embed_query(question), vectors, chunks, n)
-        keyword = keyword_search(question, chunks, n)
-        return rrf([semantic, keyword], top_k=top_k)
+        ensemble = EnsembleRetriever(
+            retrievers=[
+                vector_store.as_retriever(search_kwargs={"k": n}),
+                BM25Retriever(docs=store.all_chunks(vector_store), k=n),
+            ],
+            weights=[0.5, 0.5],
+            c=config.RRF_K,
+        )
+        # EnsembleRetriever returns every candidate it fused: keep the best top_k.
+        return ensemble | RunnableLambda(lambda docs: docs[:top_k])
     raise ValueError(f"unknown search mode {mode!r}, expected one of {MODES}")
-
-
-def rrf(
-    result_lists: list[list[tuple[dict, float]]],
-    top_k: int,
-    k: int = config.RRF_K,
-) -> list[tuple[dict, float]]:
-    """Merge ranked lists with Reciprocal Rank Fusion."""
-    scores: dict[tuple, float] = {}
-    by_key: dict[tuple, dict] = {}
-    for results in result_lists:
-        for rank, (chunk, _score) in enumerate(results, start=1):
-            key = _key(chunk)
-            scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank)
-            by_key[key] = chunk
-
-    best = sorted(scores, key=scores.get, reverse=True)[:top_k]
-    return [(by_key[key], scores[key]) for key in best]
-
-
-def _key(chunk: dict) -> tuple:
-    # Identifies a chunk across the two lists.
-    return (chunk["source"], chunk.get("page"), chunk["text"])

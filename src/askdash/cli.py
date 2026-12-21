@@ -5,15 +5,17 @@ Two commands:
   askdash ask "<question>" embed question -> search -> answer with citations
 
 This file only wires the pipeline steps together. Each step lives in its own
-module and is called through the module (e.g. `loader.load_documents`), so the
-CLI still imports and shows --help before every step is implemented.
+module, built on LangChain: chunks are Documents, search is a retriever, and
+the answer is a prompt | model | parser chain.
 """
 
 import argparse
 import sys
 from pathlib import Path
 
-from askdash import answer, chunker, config, embedder, hybrid, loader, store
+import ollama
+
+from askdash import answer, chunker, config, hybrid, loader, store
 
 
 def cmd_index(args: argparse.Namespace) -> int:
@@ -22,23 +24,23 @@ def cmd_index(args: argparse.Namespace) -> int:
         print(f"error: {folder} is not a folder", file=sys.stderr)
         return 1
 
-    # Step 1: Load. -> list of {"text", "source", "page"}
+    # Step 1: Load. -> Documents with {"source", "page"} metadata
     docs = loader.load_documents(folder)
     print(f"Loaded {len(docs)} documents from {folder}")
     if not docs:
         print("Nothing to index.", file=sys.stderr)
         return 1
 
-    # Step 2: Chunk. -> list of {"text", "source", "page"}, smaller pieces
+    # Step 2: Chunk. -> smaller Documents, same metadata
     chunks = chunker.chunk_documents(docs)
     print(f"Split into {len(chunks)} chunks")
 
-    # Step 3: Embed. -> numpy array, shape (len(chunks), dim)
-    vectors = embedder.embed_texts([c["text"] for c in chunks])
+    # Step 3: Embed, into a vector store.
+    vector_store = store.build_vector_store(chunks)
     print(f"Embedded with {config.EMBED_MODEL}")
 
     # Step 4: Save.
-    store.save_index(vectors, chunks, config.INDEX_DIR)
+    store.save_index(vector_store, config.INDEX_DIR)
     print(f"Saved index to {config.INDEX_DIR}")
     return 0
 
@@ -51,16 +53,15 @@ def cmd_ask(args: argparse.Namespace) -> int:
 
     # Step 4a: Load what `index` saved.
     try:
-        vectors, chunks = store.load_index(config.INDEX_DIR)
+        vector_store = store.load_index(config.INDEX_DIR)
     except FileNotFoundError:
         print("error: no index found. Run `askdash index` first.", file=sys.stderr)
         return 1
 
-    # Step 4b: Search -> list of (chunk, score), best first. Semantic search
-    # embeds the question, keyword search matches its words, hybrid does both.
-    hits = hybrid.search(
-        args.question, vectors, chunks, mode=args.mode, top_k=args.top_k
-    )
+    # Step 4b: Search -> Documents, best first. Semantic search embeds the
+    # question, keyword search matches its words, hybrid does both.
+    retriever = hybrid.build_retriever(args.mode, vector_store, top_k=args.top_k)
+    hits = retriever.invoke(args.question)
 
     # Step 5: Answer. -> (answer text, list of cited chunks)
     text, sources = answer.answer_question(args.question, hits)
@@ -69,8 +70,8 @@ def cmd_ask(args: argparse.Namespace) -> int:
     if sources:
         print("\nSources:")
         for i, src in enumerate(sources, start=1):
-            page = f", page {src['page']}" if src.get("page") else ""
-            print(f"  [{i}] {src['source']}{page}")
+            page = f", page {src.metadata['page']}" if src.metadata.get("page") else ""
+            print(f"  [{i}] {src.metadata['source']}{page}")
     return 0
 
 
@@ -108,7 +109,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
-    sys.exit(args.func(args))
+    try:
+        sys.exit(args.func(args))
+    except ollama.ResponseError as e:
+        if e.status_code == 404:
+            sys.exit(f"error: an Ollama model is missing ({e.error}). "
+                     f"Pull it with: ollama pull <model>")
+        raise
+    except ConnectionError:
+        sys.exit(f"error: can't reach Ollama at {config.OLLAMA_HOST}. Is it running?")
 
 
 if __name__ == "__main__":

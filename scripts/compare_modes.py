@@ -20,8 +20,9 @@ Answers are scored by checking that every expected fact appears in the answer
 
 The questions and their relevance labels are in eval_questions.py.
 
-To compare another pipeline (e.g. LangChain), keep the questions as they are
-and change load(), retrieve() and generate() to call it.
+To compare another pipeline, keep the questions as they are and change the
+adapters load(), retrieve() and generate() to call it. The LangChain pipeline
+doesn't return scores, so "score" is null in its JSON.
 """
 
 import json
@@ -38,19 +39,34 @@ TOP_K = config.TOP_K
 SEARCH_MODES = ["hybrid", "semantic", "keyword"]
 OUT_DIR = Path(__file__).resolve().parents[1] / "eval"
 
+# --- Pipeline adapters: the only part that depends on how AskDash is built.
+# The rest of the script works on plain chunk dicts {"text", "source", "page"}.
+
 def load():
-    return store.load_index(config.INDEX_DIR)
+    """Returns (anything retrieve() needs, every chunk in the index as a dict)."""
+    vector_store = store.load_index(config.INDEX_DIR)
+    retrievers = {m: hybrid.build_retriever(m, vector_store, top_k=TOP_K) for m in SEARCH_MODES}
+    return retrievers, [as_chunk(d) for d in store.all_chunks(vector_store)]
 
 
 def retrieve(question, mode, index):
-    vectors, chunks = index
-    return hybrid.search(question, vectors, chunks, mode=mode, top_k=TOP_K)
+    """Returns [(chunk dict, score or None)], best first."""
+    retrievers, _ = index
+    return [(as_chunk(d), None) for d in retrievers[mode].invoke(question)]
 
 
 def generate(question, mode, hits):
+    """Returns (answer text, cited chunk dicts)."""
     if mode == "no-rag":
         return answer.answer_without_context(question), []
-    return answer.answer_question(question, hits)
+    text, cited = answer.answer_question(question, [c["doc"] for c, _ in hits])
+    return text, [as_chunk(d) for d in cited]
+
+
+def as_chunk(doc):
+    # LangChain Document -> the dict the scoring code uses (keeping the Document).
+    return {"text": doc.page_content, "source": doc.metadata["source"],
+            "page": doc.metadata.get("page"), "doc": doc}
 
 
 def is_relevant(chunk, evidence):
@@ -82,7 +98,7 @@ def main() -> None:
             row = {"q": qi, "question": item["q"], "mode": mode,
                    "total_relevant": item["total_relevant"],
                    "retrieved": [{"source": c["source"], "page": c.get("page"),
-                                  "score": round(s, 4), "relevant": f}
+                                  "score": None if s is None else round(s, 4), "relevant": f}
                                  for (c, s), f in zip(hits, flags)],
                    "retrieval_s": round(retrieval_s, 3)}
             if mode != "no-rag" and item["total_relevant"]:

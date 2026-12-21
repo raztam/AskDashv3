@@ -1,55 +1,32 @@
 """Step 3: Embed. Turn text into vectors with a local Ollama embedding model.
 
-Chunks and questions are embedded with different prefixes (see config): the
-nomic-embed-text model was trained that way, and search is worse without them.
-
-Every vector is normalized to length 1, so the store can get cosine similarity
-with a plain dot product.
+nomic-embed-text was trained with different prefixes for documents and
+questions, and search is worse without them. LangChain's OllamaEmbeddings
+doesn't add them, so this subclass does.
 """
 
-import numpy as np
-import ollama
+from langchain_ollama import OllamaEmbeddings
 
 from askdash import config
 
-# How many texts to send to Ollama in one request.
-BATCH_SIZE = 32
 
-_client = ollama.Client(host=config.OLLAMA_HOST)
+class PrefixedOllamaEmbeddings(OllamaEmbeddings):
+    """OllamaEmbeddings that adds the document / query prefixes from config."""
 
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return super().embed_documents([config.EMBED_DOC_PREFIX + t for t in texts])
 
-def embed_texts(texts: list[str]) -> np.ndarray:
-    """Embed document chunks. Returns an array of shape (len(texts), dim)."""
-    prefixed = [config.EMBED_DOC_PREFIX + t for t in texts]
-    vectors = []
-    for i in range(0, len(prefixed), BATCH_SIZE):
-        vectors.extend(_embed(prefixed[i : i + BATCH_SIZE]))
-    return _normalize(np.array(vectors, dtype=np.float32))
+    def embed_query(self, text: str) -> list[float]:
+        # The parent's embed_query calls self.embed_documents, which would add
+        # the document prefix too. Call the parent's embed_documents directly.
+        return super().embed_documents([config.EMBED_QUERY_PREFIX + text])[0]
 
+    async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+        return await super().aembed_documents([config.EMBED_DOC_PREFIX + t for t in texts])
 
-def embed_query(question: str) -> np.ndarray:
-    """Embed one question. Returns a vector of shape (dim,)."""
-    vectors = _embed([config.EMBED_QUERY_PREFIX + question])
-    return _normalize(np.array(vectors, dtype=np.float32))[0]
+    async def aembed_query(self, text: str) -> list[float]:
+        return (await super().aembed_documents([config.EMBED_QUERY_PREFIX + text]))[0]
 
 
-def _embed(batch: list[str]) -> list[list[float]]:
-    try:
-        return _client.embed(model=config.EMBED_MODEL, input=batch).embeddings
-    except ollama.ResponseError as e:
-        if e.status_code == 404:
-            raise SystemExit(
-                f"error: embedding model {config.EMBED_MODEL!r} not found. "
-                f"Run: ollama pull {config.EMBED_MODEL}"
-            ) from e
-        raise
-    except ConnectionError as e:
-        raise SystemExit(
-            f"error: can't reach Ollama at {config.OLLAMA_HOST}. Is it running?"
-        ) from e
-
-
-def _normalize(vectors: np.ndarray) -> np.ndarray:
-    """Scale each row to length 1 (leaving all-zero rows alone)."""
-    norms = np.linalg.norm(vectors, axis=1, keepdims=True)
-    return vectors / np.where(norms == 0, 1, norms)
+def get_embeddings() -> PrefixedOllamaEmbeddings:
+    return PrefixedOllamaEmbeddings(model=config.EMBED_MODEL, base_url=config.OLLAMA_HOST)

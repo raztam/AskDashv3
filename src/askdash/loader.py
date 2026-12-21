@@ -1,22 +1,25 @@
-"""Step 1: Load. Read every .md / .txt / .pdf file in a folder into plain text.
+"""Step 1: Load. Read every .md / .txt / .pdf file in a folder into LangChain Documents.
 
-Returns a list of documents shaped like:
-    {"text": "...", "source": "handbook.md", "page": None}
+Each Document has the text in `page_content` and where it came from in
+`metadata`: {"source": "handbook.md", "page": None}. Text files become one
+Document each; PDFs become one Document per page, numbered from 1, so answers
+can cite "security-training.pdf, page 2".
 
-Text files become one document each. PDFs become one document per page, with
-the page number (counted from 1) so answers can cite "security-training.pdf,
-page 3".
+Reading a file needs no framework, so this builds the Documents itself
+instead of using LangChain's loaders (they live in langchain-community, which
+is being retired).
 """
 
 import sys
 from pathlib import Path
 
+from langchain_core.documents import Document
 from pypdf import PdfReader
 
 from askdash import config
 
 
-def load_documents(folder: Path) -> list[dict]:
+def load_documents(folder: Path) -> list[Document]:
     """Read every supported file under `folder`, subfolders included."""
     folder = Path(folder)
     docs = []
@@ -38,19 +41,18 @@ def load_documents(folder: Path) -> list[dict]:
     return docs
 
 
-def _load_text(path: Path, source: str) -> list[dict]:
-    # errors="replace" turns any bytes that aren't valid UTF-8 into "?"
-    # instead of crashing on them.
+def _load_text(path: Path, source: str) -> list[Document]:
+    # errors="replace" turns bytes that aren't valid UTF-8 into "?" instead of crashing.
     text = path.read_text(encoding="utf-8", errors="replace")
     if not text.strip():
         return []
-    return [{"text": text, "source": source, "page": None}]
+    return [Document(page_content=text, metadata={"source": source, "page": None})]
 
 
-def _load_pdf(path: Path, source: str) -> list[dict]:
+def _load_pdf(path: Path, source: str) -> list[Document]:
     docs = []
     for number, page in enumerate(PdfReader(path).pages, start=1):
         text = page.extract_text() or ""
         if text.strip():  # scanned pages have no text layer: skip them
-            docs.append({"text": text, "source": source, "page": number})
+            docs.append(Document(page_content=text, metadata={"source": source, "page": number}))
     return docs
