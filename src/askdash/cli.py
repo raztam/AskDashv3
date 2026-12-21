@@ -44,6 +44,11 @@ def cmd_index(args: argparse.Namespace) -> int:
 
 
 def cmd_ask(args: argparse.Namespace) -> int:
+    if args.no_rag:
+        # Skip retrieval: just the model and the bare question, for comparison.
+        print(answer.answer_without_context(args.question))
+        return 0
+
     # Step 4a: Load what `index` saved.
     try:
         vectors, chunks = store.load_index(config.INDEX_DIR)
@@ -87,6 +92,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ask.add_argument(
         "-k", "--top-k", type=int, default=config.TOP_K,
         help=f"How many chunks to retrieve (default: {config.TOP_K})",
+    )
+    p_ask.add_argument(
+        "--no-rag", action="store_true",
+        help="Ask the model directly, without searching the docs (to compare)",
     )
     p_ask.set_defaults(func=cmd_ask)
 

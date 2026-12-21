@@ -34,10 +34,23 @@ def answer_question(
     if not chunks:
         return "I don't know based on the documents.", []
 
-    messages = [
+    answer = _chat([
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": build_prompt(question, chunks)},
-    ]
+    ])
+    return renumber_citations(answer, chunks)
+
+
+def answer_without_context(question: str) -> str:
+    """Ask the LLM the bare question: no documents, no system prompt.
+
+    This is the baseline: what the model says on its own, to compare with
+    the answer it gives once retrieval hands it the documents.
+    """
+    return _chat([{"role": "user", "content": question}])
+
+
+def _chat(messages: list[dict]) -> str:
     try:
         response = _client.chat(
             model=config.CHAT_MODEL,
@@ -56,8 +69,7 @@ def answer_question(
         raise SystemExit(
             f"error: can't reach Ollama at {config.OLLAMA_HOST}. Is it running?"
         ) from e
-
-    return renumber_citations(response.message.content.strip(), chunks)
+    return response.message.content.strip()
 
 
 def build_prompt(question: str, chunks: list[dict]) -> str:
