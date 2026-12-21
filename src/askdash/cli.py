@@ -1,6 +1,102 @@
 """The command line entry point.
 
-TODO: two commands:
-  askdash index <folder>   load -> chunk -> embed -> save
+Two commands:
+  askdash index [folder]   load -> chunk -> embed -> save
   askdash ask "<question>" embed question -> search -> answer with citations
+
+This file only wires the pipeline steps together. Each step lives in its own
+module and is called through the module (e.g. `loader.load_documents`), so the
+CLI still imports and shows --help before every step is implemented.
 """
+
+import argparse
+import sys
+from pathlib import Path
+
+from askdash import answer, chunker, config, embedder, loader, store
+
+
+def cmd_index(args: argparse.Namespace) -> int:
+    folder = Path(args.folder)
+    if not folder.is_dir():
+        print(f"error: {folder} is not a folder", file=sys.stderr)
+        return 1
+
+    # Step 1: Load. -> list of {"text", "source", "page"}
+    docs = loader.load_documents(folder)
+    print(f"Loaded {len(docs)} documents from {folder}")
+    if not docs:
+        print("Nothing to index.", file=sys.stderr)
+        return 1
+
+    # Step 2: Chunk. -> list of {"text", "source", "page"}, smaller pieces
+    chunks = chunker.chunk_documents(docs)
+    print(f"Split into {len(chunks)} chunks")
+
+    # Step 3: Embed. -> numpy array, shape (len(chunks), dim)
+    vectors = embedder.embed_texts([c["text"] for c in chunks])
+    print(f"Embedded with {config.EMBED_MODEL}")
+
+    # Step 4: Save.
+    store.save_index(vectors, chunks, config.INDEX_DIR)
+    print(f"Saved index to {config.INDEX_DIR}")
+    return 0
+
+
+def cmd_ask(args: argparse.Namespace) -> int:
+    # Step 4a: Load what `index` saved.
+    try:
+        vectors, chunks = store.load_index(config.INDEX_DIR)
+    except FileNotFoundError:
+        print("error: no index found. Run `askdash index` first.", file=sys.stderr)
+        return 1
+
+    # Step 3 (again): embed the question with the same model as the chunks.
+    query_vector = embedder.embed_query(args.question)
+
+    # Step 4b: Search. -> list of (chunk, score), best first
+    hits = store.search(query_vector, vectors, chunks, top_k=args.top_k)
+
+    # Step 5: Answer. -> (answer text, list of cited chunks)
+    text, sources = answer.answer_question(args.question, hits)
+
+    print(text)
+    if sources:
+        print("\nSources:")
+        for i, src in enumerate(sources, start=1):
+            page = f", page {src['page']}" if src.get("page") else ""
+            print(f"  [{i}] {src['source']}{page}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="askdash", description="Ask questions about your org's docs."
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_index = sub.add_parser("index", help="Build the search index from a folder of docs")
+    p_index.add_argument(
+        "folder", nargs="?", default=config.DOCS_DIR,
+        help=f"Folder of .md/.txt/.pdf files (default: {config.DOCS_DIR})",
+    )
+    p_index.set_defaults(func=cmd_index)
+
+    p_ask = sub.add_parser("ask", help="Ask a question about the indexed docs")
+    p_ask.add_argument("question", help="Your question, in quotes")
+    p_ask.add_argument(
+        "-k", "--top-k", type=int, default=config.TOP_K,
+        help=f"How many chunks to retrieve (default: {config.TOP_K})",
+    )
+    p_ask.set_defaults(func=cmd_ask)
+
+    return parser
+
+
+def main() -> None:
+    args = build_parser().parse_args()
+    sys.exit(args.func(args))
+
+
+if __name__ == "__main__":
+    main()
