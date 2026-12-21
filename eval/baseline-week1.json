@@ -1,0 +1,2029 @@
+[
+  {
+    "q": 1,
+    "question": "How many PTO days do I get?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Full-time employees receive 22 days of PTO per calendar year [1]. This amount increases to 25 days after 3 years at the company [1].",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0325
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.032
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.032
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.0301
+      }
+    ],
+    "cited": [
+      "employee-handbook.md"
+    ],
+    "retrieval_s": 0.293,
+    "total_s": 5.08
+  },
+  {
+    "q": 1,
+    "question": "How many PTO days do I get?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Full-time employees receive 22 days of PTO per calendar year [1]. After three years with the company, this amount increases to 25 days [1].",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.7094
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.6676
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.6322
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.6181
+      }
+    ],
+    "cited": [
+      "employee-handbook.md"
+    ],
+    "retrieval_s": 0.275,
+    "total_s": 2.21
+  },
+  {
+    "q": 1,
+    "question": "How many PTO days do I get?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Full-time employees receive 22 days of PTO per calendar year [1]. This amount increases to 25 days after 3 years at the company [1].",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.7662
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.6863
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 1.536
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.5181
+      }
+    ],
+    "cited": [
+      "employee-handbook.md"
+    ],
+    "retrieval_s": 0.004,
+    "total_s": 1.83
+  },
+  {
+    "q": 1,
+    "question": "How many PTO days do I get?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "\\b22\\b",
+      "\\b25\\b"
+    ],
+    "answer": "I do not have access to your personal employment records, so I cannot tell you how many PTO (Paid Time Off) days you are entitled to.\n\nTo find out how many PTO days you get, you should check one of the following sources:\n\n1. **Your Employee Handbook:** This document usually outlines the company's full PTO policy.\n2. **Your HR Portal/Intranet:** Most companies have an online portal where benefits and leave balances are managed.\n3. **Your Manager or HR Department:** They are the best people to give you an accurate answer based on your employment contract and company policy.",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 2.38
+  },
+  {
+    "q": 2,
+    "question": "How many unused vacation days can I carry over?",
+    "mode": "hybrid",
+    "rank": 2,
+    "retrieval_scored": true,
+    "correct": false,
+    "missing_facts": [
+      "march 31"
+    ],
+    "answer": "Up to 5 unused days can be carried over to the next year [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.032
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0315
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0303
+      }
+    ],
+    "cited": [
+      "employee-handbook.md"
+    ],
+    "retrieval_s": 0.012,
+    "total_s": 1.69
+  },
+  {
+    "q": 2,
+    "question": "How many unused vacation days can I carry over?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": false,
+    "missing_facts": [
+      "march 31"
+    ],
+    "answer": "Up to 5 unused days can be carried over to the next year [1].",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.6509
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.6332
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.6317
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.6103
+      }
+    ],
+    "cited": [
+      "employee-handbook.md"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 1.62
+  },
+  {
+    "q": 2,
+    "question": "How many unused vacation days can I carry over?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": false,
+    "missing_facts": [
+      "march 31"
+    ],
+    "answer": "Up to 5 unused days can be carried over to the next year [1].",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 2.8777
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 1.5299
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.4536
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 1.3695
+      }
+    ],
+    "cited": [
+      "employee-handbook.md"
+    ],
+    "retrieval_s": 0.002,
+    "total_s": 1.12
+  },
+  {
+    "q": 2,
+    "question": "How many unused vacation days can I carry over?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "\\b5\\b|\\bfive\\b",
+      "march 31"
+    ],
+    "answer": "I do not have access to your personal employment records or company policies, so I cannot tell you how many unused vacation days you can carry over.\n\nTo find this information, you will need to check one of the following sources:\n\n1. **Your Employee Handbook or HR Portal:** This is usually where the official policy is documented.\n2. **Your Direct Manager:** They can confirm the current policy for your department.\n3. **The Human Resources (HR) Department:** They are the definitive source for this kind of information.\n\nPlease check with your company's HR department for an accurate answer!",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 2.13
+  },
+  {
+    "q": 3,
+    "question": "What's the hotel limit in London?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The hotel limit in London is $300 [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0315
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.03
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0288
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.011,
+    "total_s": 1.57
+  },
+  {
+    "q": 3,
+    "question": "What's the hotel limit in London?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The hotel limit in London is $300 [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.6221
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.5549
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.5394
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.5232
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 1.46
+  },
+  {
+    "q": 3,
+    "question": "What's the hotel limit in London?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The hotel limit in London is $300 [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 2.4354
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 1.0018
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.6102
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.5941
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.004,
+    "total_s": 1.18
+  },
+  {
+    "q": 3,
+    "question": "What's the hotel limit in London?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "\\$?300"
+    ],
+    "answer": "I need more information to tell you what the \"hotel limit\" in London refers to. Could you please clarify what you mean?\n\nFor example, are you asking about:\n\n* **A price limit?** (e.g., a maximum budget for a hotel stay)\n* **A booking limit?** (e.g., how many rooms can be booked at once)\n* **A tax or fee limit?** (e.g., tourist tax rates)\n* **A specific type of accommodation limit?** (e.g., a limit on Airbnb rentals vs. traditional hotels)\n\nOnce you provide more context, I will do my best to give you an accurate answer!",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 2.46
+  },
+  {
+    "q": 4,
+    "question": "How long do I have to submit an expense?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "You must submit expenses within 30 days of the purchase [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0312
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0311
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.013,
+    "total_s": 1.49
+  },
+  {
+    "q": 4,
+    "question": "How long do I have to submit an expense?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "You must submit expenses in Expensify within 30 days of the purchase [1]. Additionally, expenses older than 90 days will not be reimbursed [2].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.72
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.6389
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.6148
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.6091
+      }
+    ],
+    "cited": [
+      "expense-policy.md",
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 1.24
+  },
+  {
+    "q": 4,
+    "question": "How long do I have to submit an expense?",
+    "mode": "keyword",
+    "rank": 3,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "You must submit expenses in Expensify within 30 days of the purchase [1].",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 2.9728
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 2.2715
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 2.2705
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.8521
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.003,
+    "total_s": 1.56
+  },
+  {
+    "q": 4,
+    "question": "How long do I have to submit an expense?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "To give you an accurate answer, I need a little more information. **Who are you submitting the expense report to?**\n\nThe deadline for submitting expenses depends entirely on the rules of the organization, company, or person you are submitting them to.\n\nHere are the most common scenarios and what you should do:\n\n1. **If you are at a workplace:**\n    * **Check your Employee Handbook or Internal Policy:** This is the most reliable source.\n    * **Ask your Manager or Accounts Payable/Finance Department:** They will know the specific company policy (e.g., \"Submit within 30 days of the expense date,\" or \"Submit by the 5th of the following month\").\n\n2. **If you are submitting expenses for a client or project:**\n    * **Check the Project Agreement or Invoice Guidelines:** The client or project manager should have provided these rules.\n\n3. **If you are submitting expenses for a school or academic program:**\n    * **Check the Program Coordinator or Bursar's Office:** They will have the specific deadlines.\n\n**In summary, please tell me:**\n\n* **Who are you submitting these expenses to?** (e.g., My employer, a client, a school, etc.)\n\nOnce I know that, I can give you much better advice!",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 4.61
+  },
+  {
+    "q": 5,
+    "question": "What's the yearly learning budget?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The learning budget is $1,200 per year [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.0315
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0298
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0161
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.011,
+    "total_s": 0.83
+  },
+  {
+    "q": 5,
+    "question": "What's the yearly learning budget?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The yearly learning budget is $1,200 [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.609
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.5466
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.5456
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 0.5449
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.008,
+    "total_s": 0.8
+  },
+  {
+    "q": 5,
+    "question": "What's the yearly learning budget?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The learning budget is $1,200 per year [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 1.6435
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 1.0018
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.9522
+      }
+    ],
+    "cited": [
+      "expense-policy.md"
+    ],
+    "retrieval_s": 0.004,
+    "total_s": 0.83
+  },
+  {
+    "q": 5,
+    "question": "What's the yearly learning budget?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "1,?200"
+    ],
+    "answer": "I do not have access to specific, real-time financial documents or organizational budgets, so I cannot tell you what \"the\" yearly learning budget is.\n\nTo get this information, you will need to specify:\n\n1. **Whose** learning budget are you referring to? (e.g., a specific company, a department, an educational institution, etc.)\n2. **What context** are you in? (e.g., Are you looking at a document, a meeting agenda, or a general policy?)\n\nIf you can provide more context, I might be able to help you find the information or direct you to the right place!",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 2.31
+  },
+  {
+    "q": 6,
+    "question": "What do I need to set up on my first day?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "On your first day, you need to:\n* Pick up your laptop from IT (Tel Aviv: 4th floor, Berlin: reception) [1].\n* Set up **Okta** and turn on 2FA with the Okta Verify app, as you cannot access anything else until this is done [1].\n* Join the following Slack channels: #eng, #eng-announcements, #it-help, and #incidents [1].\n* Meet your **onboarding buddy**, whom your manager assigns before your first day [1].",
+    "retrieved": [
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0315
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.0301
+      }
+    ],
+    "cited": [
+      "onboarding-guide.md"
+    ],
+    "retrieval_s": 0.016,
+    "total_s": 3.33
+  },
+  {
+    "q": 6,
+    "question": "What do I need to set up on my first day?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "On your first day, you need to:\n* Pick up your laptop from IT (Tel Aviv: 4th floor, Berlin: reception) [1].\n* Set up **Okta** and turn on 2FA with the Okta Verify app, as you cannot access anything else until this is done [1].\n* Join the following Slack channels: #eng, #eng-announcements, #it-help, and #incidents [1].\n* Meet your **onboarding buddy**, who your manager will assign before your first day [1].",
+    "retrieved": [
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.6481
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.6115
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.5736
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.5705
+      }
+    ],
+    "cited": [
+      "onboarding-guide.md"
+    ],
+    "retrieval_s": 0.011,
+    "total_s": 2.7
+  },
+  {
+    "q": 6,
+    "question": "What do I need to set up on my first day?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "On your first day, you need to:\n\n*   Pick up your laptop from IT (Tel Aviv: 4th floor, Berlin: reception) [1].\n*   Set up **Okta** and turn on 2FA with the Okta Verify app, as you cannot access anything else until this is done [1].\n*   Join the following Slack channels: #eng, #eng-announcements, #it-help, and #incidents [1].\n*   Meet your **onboarding buddy**, whom your manager assigns before your first day [1].",
+    "retrieved": [
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 2.7849
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 2.6599
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.6058
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 1.3054
+      }
+    ],
+    "cited": [
+      "onboarding-guide.md"
+    ],
+    "retrieval_s": 0.001,
+    "total_s": 2.65
+  },
+  {
+    "q": 6,
+    "question": "What do I need to set up on my first day?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "okta"
+    ],
+    "answer": "To give you the best advice, I need a little more information! **\"What do I need to set up on my first day?\"** could refer to many different situations.\n\nAre you starting a:\n\n1. **New Job?** (e.g., office supplies, software access, meeting people)\n2. **New Apartment/House?** (e.g., utilities, furniture, basic necessities)\n3. **New School/University?** (e.g., student ID, class schedules, dorm room setup)\n4. **New Hobby/Project?** (e.g., art supplies, coding environment, gardening tools)\n5. **Something else entirely?**\n\n**Please tell me what context you are in, and I can give you a detailed checklist!**\n\n---\n\n### 💡 In the meantime, here are general checklists for the most common scenarios:\n\n### 🏢 If you are starting a **NEW JOB**:\n\n**Before Day One (If possible):**\n* **Confirm Logistics:** Know exactly where to go, what time to arrive, and who to ask for.\n* **Review Paperwork:** Read up on any HR documents you need to sign.\n* **Tech Check:** Know if you need to bring anything (like a personal laptop, though usually they provide one).\n\n**On Day One:**\n* **Identification:** Bring photo ID (Driver's License, Passport).\n* **Essentials:** A notebook, a pen, and a comfortable attitude!\n* **Mindset:** Be ready to listen, take notes, and ask \"dumb\" questions—they are how you learn!\n* **Logistics:** Know where the restrooms, break room, and printer are.\n\n### 🏡 If you are moving into a **NEW HOME/APARTMENT**:\n\n**Before Day One (The absolute must-haves):**\n* **Keys & Access:** Ensure you have all necessary keys and codes.\n* **Utilities:** Confirm electricity, water, and internet are scheduled to be on.\n* **Basic Supplies:** Toilet paper, soap, hand towels, trash bags.\n\n**On Day One (The \"Survival Kit\"):**\n* **Bedding:** Sheets, pillows, and a blanket for the first night.\n* **Kitchen Basics:** Coffee/tea supplies, a few plates/mugs, and maybe some snacks.\n* **Cleaning:** All-purpose cleaner and paper towels for immediate spills.\n\n### 📚 If you are starting **SCHOOL/UNIVERSITY**:\n\n**Before Day One:**\n* **Schedule:** Know your class times and locations.\n* **Materials:** Get your student ID, class schedule, and any required textbooks.\n* **Tech:** Ensure your laptop is charged and you know how to log into the school's Wi-Fi.\n\n**On Day One:**\n* **Notebooks & Pens:** For taking notes.\n* **Water Bottle:** Stay hydrated!\n* **Open Mind:** Be ready to meet new people and absorb information.",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 10.64
+  },
+  {
+    "q": 7,
+    "question": "How fast must I respond to a SEV1 page?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The response time for a SEV1 is 15 minutes, 24/7 [1]. For SEV1, you must page the incident commander on duty and post on the status page within 30 minutes [2].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.0317
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 0.0315
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0311
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md",
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.014,
+    "total_s": 2.08
+  },
+  {
+    "q": 7,
+    "question": "How fast must I respond to a SEV1 page?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "For SEV1, the response time is 15 minutes, 24/7 [1]. Additionally, for SEV1, you must page the incident commander on duty and post on the status page within 30 minutes [2].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.7529
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.6735
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.6724
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.6176
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md",
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.011,
+    "total_s": 1.89
+  },
+  {
+    "q": 7,
+    "question": "How fast must I respond to a SEV1 page?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The response time for a SEV1 is 15 minutes, 24/7 [1]. For SEV1, you must page the incident commander on duty and post on the status page within 30 minutes [2].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 1.5582
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 1.4664
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 1.126
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 1.1187
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md",
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.003,
+    "total_s": 1.55
+  },
+  {
+    "q": 7,
+    "question": "How fast must I respond to a SEV1 page?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "15 min"
+    ],
+    "answer": "The required response time for a SEV1 (Severity 1) page is **highly dependent on several factors**, including:\n\n1. **Your Organization's Specific Incident Response Plan (IRP):** This is the single most important factor. Every company defines its own Service Level Objectives (SLOs) and Service Level Agreements (SLAs) for incident response.\n2. **The Nature of the Service/System:** Is the outage affecting core revenue generation, critical customer safety, or internal operations?\n3. **The On-Call Rotation/Team Structure:** Who is expected to be awake and ready to respond?\n\nHowever, I can provide you with a **general industry best practice framework** to guide you:\n\n---\n\n### ⏱️ General Industry Benchmarks for SEV1 Response\n\nFor a true SEV1 incident (meaning a **major, business-impacting outage** that requires immediate, all-hands attention), the goal is to move from **Alert Received** to **Acknowledgement/Triage Started** as fast as humanly possible.\n\n| Metric | Target Timeframe | What it Means |\n| :--- | :--- | :--- |\n| **Acknowledgement (The \"Acknowledge\" Button)** | **< 5 Minutes** | Someone must confirm they have seen the alert, are awake, and are actively investigating. This is the absolute minimum. |\n| **Initial Triage/Diagnosis** | **< 15 - 30 Minutes** | After acknowledging, the first human effort must be to determine: 1) Is this real? 2) What is the blast radius? 3) What is the immediate workaround? |\n| **Mitigation/Resolution Goal** | **As fast as possible (Minutes to Hours)** | The goal isn't just to *respond*; it's to *resolve*. The time to resolution depends entirely on the root cause. |\n\n### 🚨 Key Concepts to Understand\n\n#### 1. Acknowledge vs. Resolve\n* **Acknowledgement:** This is the *first* action. It means \"I see this, I am on it.\" Failing to acknowledge an alert can sometimes be treated as a failure to respond, even if you are already working on it.\n* **Resolution:** This is the *final* action. It means the service is restored to normal operation.\n\n#### 2. The \"Time to Acknowledge\" is the Metric\nIn most mature DevOps/SRE environments, the primary metric tracked for SEV1 is **Mean Time To Acknowledge (MTTA)**. If your team's goal is to keep MTTA under 5 minutes, that is your operational target.\n\n### ✅ Actionable Steps You Must Take\n\n**Do not rely on general advice.** To know your *actual* required response time, you must:\n\n1. **Find Your Runbook/Playbook:** Locate the official documentation for your incident response process.\n2. **Identify the SLA/SLO:** Within that document, look for the section defining SEV1. It will state the required response time.\n3. **Practice:** Run \"Game Day\" simulations or tabletop exercises. Practicing the response under pressure is the only way to know if your team can meet the documented SLA.\n\n**In summary: If you don't have a documented SLA, assume the target is under 5 minutes for acknowledgement, but immediately check your company's official Incident Response Plan.**",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 12.2
+  },
+  {
+    "q": 8,
+    "question": "When is a postmortem due?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "A blameless postmortem is required for every SEV1 and SEV2 within 5 business days [1].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.031
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0306
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0295
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.014,
+    "total_s": 1.35
+  },
+  {
+    "q": 8,
+    "question": "When is a postmortem due?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "A blameless postmortem is required for every SEV1 and SEV2 within 5 business days [1].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.6777
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.5882
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.5648
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.5498
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 1.55
+  },
+  {
+    "q": 8,
+    "question": "When is a postmortem due?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "A blameless postmortem is required for every SEV1 and SEV2 within 5 business days [1].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 1.6065
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.5601
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.449
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.4417
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.003,
+    "total_s": 1.3
+  },
+  {
+    "q": 8,
+    "question": "When is a postmortem due?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "5 business days|five business days"
+    ],
+    "answer": "The due date for a postmortem **depends entirely on the context** in which it is being requested. There is no universal deadline.\n\nTo give you an accurate answer, I need more information. Could you tell me what kind of postmortem you are referring to?\n\nHere are the most common contexts, and what the typical expectations are:\n\n### 1. Software/Project Postmortem (After a Failure or Incident)\n* **What it is:** A detailed analysis conducted after a system outage, major bug, or significant project failure to understand what went wrong and how to prevent it from happening again.\n* **When it's due:** Usually **as soon as the immediate crisis is stabilized** and the initial \"all-hands-on-deck\" response team has had time to gather raw data.\n    * **Best Practice:** A preliminary \"lessons learned\" summary should be delivered within **24 to 72 hours**.\n    * **Full Report:** The comprehensive, actionable report might take **1 to 2 weeks** to compile, as it requires input from multiple teams (Engineering, Operations, Product, etc.).\n\n### 2. Postmortem Meeting (General Review)\n* **What it is:** A meeting held after a project phase, sprint, or major deliverable to review what went well and what could be improved for the next cycle.\n* **When it's due:** Typically scheduled **at the end of the cycle** (e.g., at the end of a two-week sprint, or at the end of a quarter).\n\n### 3. Medical/Accident Postmortem (Autopsy)\n* **What it is:** A medical examination of a body after death to determine the cause and manner of death.\n* **When it's due:** This is dictated by **legal and medical protocols**. It is scheduled by the coroner, medical examiner, or attending physician, and the timeline is highly variable based on the circumstances.\n\n### 4. Business/Project Postmortem (After a Product Launch)\n* **What it is:** Reviewing the performance of a launched product or campaign against its initial goals.\n* **When it's due:** Usually scheduled **30 to 90 days after the launch**, once enough real-world data has been collected to make meaningful assessments.\n\n**Please clarify:**\n\n* **Are you talking about a technical failure (outage)?**\n* **Are you talking about a project review?**\n* **Are you talking about something else entirely?**",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 8.9
+  },
+  {
+    "q": 9,
+    "question": "What's the minimum password length?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Passwords must be at least 14 characters [1].",
+    "retrieved": [
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.032
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.032
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.0309
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0296
+      }
+    ],
+    "cited": [
+      "it-security-policy.md"
+    ],
+    "retrieval_s": 0.017,
+    "total_s": 1.53
+  },
+  {
+    "q": 9,
+    "question": "What's the minimum password length?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Passwords must be at least 14 characters [1].",
+    "retrieved": [
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.6612
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.6201
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 0.582
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.572
+      }
+    ],
+    "cited": [
+      "it-security-policy.md"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 0.89
+  },
+  {
+    "q": 9,
+    "question": "What's the minimum password length?",
+    "mode": "keyword",
+    "rank": 3,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Passwords must be at least 14 characters [1].",
+    "retrieved": [
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 1.0018
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.8738
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.7913
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.7477
+      }
+    ],
+    "cited": [
+      "it-security-policy.md"
+    ],
+    "retrieval_s": 0.003,
+    "total_s": 1.51
+  },
+  {
+    "q": 9,
+    "question": "What's the minimum password length?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The minimum password length **depends entirely on the specific requirements of the system, website, or service you are trying to access.**\n\nThere is **no universal minimum password length.**\n\nHere is a breakdown of what you need to consider:\n\n### 1. What System Are You Using? (The Most Important Factor)\n\n* **Website/App:** The site's \"Forgot Password\" or \"Sign Up\" page will explicitly state the minimum length (e.g., \"Must be at least 8 characters long\").\n* **Work/School Network:** Your IT department or administrator will have set a policy (e.g., \"Passwords must be 12 characters minimum\").\n* **Service Provider (e.g., Google, Amazon):** They set the rules, and you must follow them.\n\n### 2. Industry Best Practices (General Recommendations)\n\nWhile a specific site might allow 6 characters, modern security experts strongly recommend much longer passwords.\n\n* **Minimum Recommended Length (Modern Standard):** **12 to 16 characters.**\n* **Best Practice:** Use a **passphrase** (a sequence of random, unrelated words, like `purple-giraffe-cloud-river`) rather than a complex, short password. Passphrases are much easier to remember but extremely hard for computers to guess.\n\n### ⚠️ What to Do Right Now\n\n**If you are signing up for something:**\n1. **Look carefully** on the registration page for any text like \"Password must be at least X characters.\"\n2. **If no length is specified,** aim for at least 12 characters.\n\n**If you are trying to log in and it's failing:**\n1. **Check the error message.** It will usually tell you *why* the password failed (e.g., \"Password is too short\").\n2. **Use the \"Forgot Password\" link** to reset it using the system's established rules.\n\n**In summary: Always follow the rules of the system you are using, but when in doubt, make it as long as you can reasonably remember (14+ characters is excellent).**",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 7.53
+  },
+  {
+    "q": 10,
+    "question": "Where is EU customer data stored?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "EU customer data is stored in AWS eu-central-1 (Frankfurt) [1].",
+    "retrieved": [
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.032
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0313
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.0312
+      }
+    ],
+    "cited": [
+      "product-faq.md"
+    ],
+    "retrieval_s": 0.014,
+    "total_s": 1.71
+  },
+  {
+    "q": 10,
+    "question": "Where is EU customer data stored?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "EU customer data is stored in AWS eu-central-1 (Frankfurt) [1].",
+    "retrieved": [
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.6852
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.5931
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.5835
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.5621
+      }
+    ],
+    "cited": [
+      "product-faq.md"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 0.35
+  },
+  {
+    "q": 10,
+    "question": "Where is EU customer data stored?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "EU customer data is stored in AWS eu-central-1 (Frankfurt) [1].",
+    "retrieved": [
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 3.3902
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 1.7613
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 1.2355
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 1.0847
+      }
+    ],
+    "cited": [
+      "product-faq.md"
+    ],
+    "retrieval_s": 0.003,
+    "total_s": 1.65
+  },
+  {
+    "q": 10,
+    "question": "Where is EU customer data stored?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "eu-central-1|frankfurt"
+    ],
+    "answer": "The storage location of EU customer data depends entirely on the specific company or service provider you are using. There is no single, universal location.\n\nHowever, because of the **General Data Protection Regulation (GDPR)**, which governs data privacy for all EU citizens, there are several key principles and potential locations you should be aware of:\n\n### Key Principles Regarding Storage Location\n\n1.  **Data Sovereignty and Residency:** Many companies are required by law or by their own policies to keep EU data within the European Economic Area (EEA) to comply with local regulations.\n2.  **Data Transfers (Chapter V of GDPR):** If a company processes data outside the EEA (e.g., in the US or Asia), they must ensure that the destination country has an \"adequate level of data protection.\" This is often achieved through mechanisms like Standard Contractual Clauses (SCCs) or Binding Corporate Rules (BCRs).\n3.  **Transparency:** Legitimate companies must be transparent with you about where your data is stored and processed.\n\n### Common Scenarios for Storage Locations\n\n*   **Within the EEA:** The data is stored on servers physically located within EU member states (e.g., Ireland, Germany, France). This is the most compliant and preferred method for many organizations.\n*   **Outside the EEA (Third Countries):** The data might be stored in the US, Asia, or elsewhere. If this happens, the company must have implemented specific legal safeguards (like the mechanisms mentioned above) to protect the data to the standard required by GDPR.\n*   **Hybrid Models:** Some large multinational companies use a combination, keeping core, highly sensitive data within the EEA while using other regions for non-sensitive processing or analytics.\n\n### What You Should Do to Find Out\n\nSince I do not know which service or company you are referring to, you must take these steps:\n\n1.  **Review the Privacy Policy:** This is the most authoritative source. Look for sections titled \"Data Transfers,\" \"Where We Store Your Data,\" or \"Legal Basis for Processing.\"\n2.  **Check the Terms of Service:** Sometimes the location is mentioned here, especially if you are signing up for a B2B service.\n3.  **Contact Customer Support:** If the policy is unclear, contact the company directly and ask this specific question: \"Under GDPR, can you confirm the physical geographic location(s) where my personal data is stored and processed?\"\n\n**In summary: You must check the specific company's privacy policy to know where your data is stored.**",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 8.96
+  },
+  {
+    "q": 11,
+    "question": "When is the security training deadline?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The deadline for the 2026 security training is June 30 [1].",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 0.0328
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.0306
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0297
+      }
+    ],
+    "cited": [
+      "security-training.pdf"
+    ],
+    "retrieval_s": 0.014,
+    "total_s": 1.49
+  },
+  {
+    "q": 11,
+    "question": "When is the security training deadline?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The deadline for the 2026 security training is June 30 [1].",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 0.8092
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.634
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 0.6103
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.602
+      }
+    ],
+    "cited": [
+      "security-training.pdf"
+    ],
+    "retrieval_s": 0.009,
+    "total_s": 1.11
+  },
+  {
+    "q": 11,
+    "question": "When is the security training deadline?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The deadline for the 2026 security training is June 30 [1].",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 4.1053
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 1.6104
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.9372
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.5601
+      }
+    ],
+    "cited": [
+      "security-training.pdf"
+    ],
+    "retrieval_s": 0.004,
+    "total_s": 1.0
+  },
+  {
+    "q": 11,
+    "question": "When is the security training deadline?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "june 30"
+    ],
+    "answer": "I do not have access to your specific organizational information, so I don't know when the security training deadline is.\n\nTo find out the deadline, you will need to check one of the following sources:\n\n* **An email** from your HR or IT department.\n* **The Learning Management System (LMS)** where the training is hosted.\n* **Your direct manager** or the designated compliance officer.",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 1.49
+  },
+  {
+    "q": 12,
+    "question": "What happens if I click a phishing simulation link?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "If you click a simulated phishing link, you must retake the 10-minute phishing module within 7 days [1].",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 0.0328
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.0308
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0159
+      }
+    ],
+    "cited": [
+      "security-training.pdf"
+    ],
+    "retrieval_s": 0.014,
+    "total_s": 1.7
+  },
+  {
+    "q": 12,
+    "question": "What happens if I click a phishing simulation link?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "If you click a simulated phishing link, you must retake the 10-minute phishing module within 7 days [1].",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 0.7715
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.6431
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.556
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.5557
+      }
+    ],
+    "cited": [
+      "security-training.pdf"
+    ],
+    "retrieval_s": 0.01,
+    "total_s": 1.16
+  },
+  {
+    "q": 12,
+    "question": "What happens if I click a phishing simulation link?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "If you click a simulated phishing link, you must retake the 10-minute phishing module within 7 days [1].",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 6.21
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 1.1297
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 1.0018
+      }
+    ],
+    "cited": [
+      "security-training.pdf"
+    ],
+    "retrieval_s": 0.001,
+    "total_s": 0.89
+  },
+  {
+    "q": 12,
+    "question": "What happens if I click a phishing simulation link?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "retake|redo|repeat",
+      "7 days|seven days"
+    ],
+    "answer": "If you click a phishing simulation link, **generally, nothing bad happens to you.**\n\nThe entire point of a \"phishing simulation\" is to **safely mimic a real attack** so that you can learn and improve your security awareness without any actual risk.\n\nHowever, it's important to understand what *actually* happens behind the scenes, depending on who runs the simulation and what the goal is.\n\n---\n\n### 🛡️ What Usually Happens (The Safe Scenario)\n\nIn a properly managed, ethical phishing simulation (usually run by an IT department or a dedicated security training company):\n\n1. **You are redirected to a safe landing page:** Instead of a fake login screen that steals credentials, you will likely be taken to a page that says something like, \"⚠️ **This was a test.** You clicked a simulated phishing link. Please review our security training module.\"\n2. **You are educated:** The page will usually explain *what* you clicked, *why* it was dangerous, and often provide a link to mandatory retraining.\n3. **No data is stolen:** The simulation is designed so that any data you *might* enter (like a fake password) is **not** actually sent to a malicious server. It's just recorded as a \"click\" for training purposes.\n\n**In short: It's a controlled, educational failure.**\n\n---\n\n### ⚠️ What Could Happen (If the Simulation is Poorly Managed or Malicious)\n\nWhile reputable organizations use safe tools, you should be aware of the risks if the simulation is *not* legitimate or if you are clicking something suspicious:\n\n1. **Credential Harvesting (If the simulation is *not* a simulation):** If you click a *real* phishing link, and you enter your username and password, the attacker's server captures those credentials. They can then use those credentials to log into your real accounts (email, bank, work network).\n2. **Malware Download:** Some advanced phishing links are designed to trick you into downloading an attachment or clicking a button that executes malicious code (like ransomware or spyware) onto your device.\n3. **Tracking:** Even if nothing bad happens, the organization running the simulation will log that you clicked the link. This is done for **metrics**—they need to know who needs more training.\n\n---\n\n### 💡 Key Takeaway: How to Tell the Difference\n\n| Feature | **Legitimate Phishing Simulation** | **Real Phishing Attack** |\n| :--- | :--- | :--- |\n| **Goal** | To train and educate the user. | To steal credentials, money, or data. |\n| **Landing Page** | Clearly marked as a \"Test\" or \"Training.\" | Looks exactly like a real service (Microsoft, Amazon, etc.). |\n| **Action After Click** | Redirects to an internal training portal. | Asks you to log in, download a file, or reply with information. |\n| **Risk Level** | **Very Low (Educational)** | **High (Security Risk)** |\n\n### ✅ What Should You Do If You Clicked It?\n\n1. **Stay Calm:** Don't panic.\n2. **If it was a known company simulation:** Read the page carefully. It will tell you what to do next (usually, nothing, other than reviewing training).\n3. **If you entered credentials:** **IMMEDIATELY** change the password for that account on a known, trusted device (like logging into your bank website directly, not through a link).\n4. **If you are unsure:** Report the link or email to your company's IT or Security department immediately. They are the experts who can confirm if it was a test or a real threat.",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 13.18
+  },
+  {
+    "q": 13,
+    "question": "How long is the free trial?",
+    "mode": "hybrid",
+    "rank": 2,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The free trial is going from 14 to 21 days starting January 1 [1].",
+    "retrieved": [
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.031
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0308
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0303
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0295
+      }
+    ],
+    "cited": [
+      "meeting-notes-2026-11-q4-planning.md"
+    ],
+    "retrieval_s": 0.014,
+    "total_s": 1.29
+  },
+  {
+    "q": 13,
+    "question": "How long is the free trial?",
+    "mode": "semantic",
+    "rank": null,
+    "retrieval_scored": true,
+    "correct": false,
+    "missing_facts": [
+      "\\b14\\b",
+      "\\b21\\b"
+    ],
+    "answer": "I don't know based on the documents.",
+    "retrieved": [
+      {
+        "source": "security-training.pdf",
+        "page": 2,
+        "score": 0.6335
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 0.5744
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.57
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.5676
+      }
+    ],
+    "cited": [],
+    "retrieval_s": 0.009,
+    "total_s": 1.09
+  },
+  {
+    "q": 13,
+    "question": "How long is the free trial?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "The free trial is changing from 14 days to 21 days starting January 1 [1].",
+    "retrieved": [
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 1.1881
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 1.14
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.8432
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.7899
+      }
+    ],
+    "cited": [
+      "meeting-notes-2026-11-q4-planning.md"
+    ],
+    "retrieval_s": 0.004,
+    "total_s": 1.61
+  },
+  {
+    "q": 13,
+    "question": "How long is the free trial?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "\\b14\\b",
+      "\\b21\\b"
+    ],
+    "answer": "I need more context to tell you how long the free trial is. Could you please tell me what product or service you are referring to?",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 0.55
+  },
+  {
+    "q": 14,
+    "question": "Who owns the rust optimizer migration?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Yoav owns moving the route optimizer from the old python service to the new rust one [1].",
+    "retrieved": [
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0325
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.0325
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 0.0294
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.029
+      }
+    ],
+    "cited": [
+      "meeting-notes-2026-11-q4-planning.md"
+    ],
+    "retrieval_s": 0.012,
+    "total_s": 1.42
+  },
+  {
+    "q": 14,
+    "question": "Who owns the rust optimizer migration?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Yoav owns the moving of the route optimizer from the old python service to the new rust one [1].",
+    "retrieved": [
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.6782
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.6345
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.51
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.5054
+      }
+    ],
+    "cited": [
+      "meeting-notes-2026-11-q4-planning.md"
+    ],
+    "retrieval_s": 0.008,
+    "total_s": 1.41
+  },
+  {
+    "q": 14,
+    "question": "Who owns the rust optimizer migration?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "Yoav owns moving the route optimizer from the old python service to the new rust one [1].",
+    "retrieved": [
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 3.1031
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 2.2391
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 1.0241
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.0164
+      }
+    ],
+    "cited": [
+      "meeting-notes-2026-11-q4-planning.md"
+    ],
+    "retrieval_s": 0.004,
+    "total_s": 1.41
+  },
+  {
+    "q": 14,
+    "question": "Who owns the rust optimizer migration?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "yoav"
+    ],
+    "answer": "I do not have specific, real-time information about the ownership or current development status of a \"rust optimizer migration.\"\n\nThe Rust ecosystem is very active, and \"optimizer migration\" could refer to several different things depending on the context (e.g., a specific compiler pass, a library update, or a toolchain change).\n\n**To help me give you an accurate answer, could you provide more context? For example, are you referring to:**\n\n1.  **A specific project or repository?** (e.g., `rustc` itself, a specific crate, or a GitHub issue?)\n2.  **A particular feature or optimization?** (e.g., LLVM backend changes, specific type system improvements?)\n3.  **A timeframe?** (When did you hear about this migration?)\n\nGenerally, major compiler components like the Rust compiler (`rustc`) are developed and owned by the **Rust Core Team** and are managed through the **Rust Foundation** and the associated open-source community.",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 3.61
+  },
+  {
+    "q": 15,
+    "question": "Who do I escalate to if the secondary on-call doesn't answer?",
+    "mode": "hybrid",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "If the secondary on-call does not answer within 15 minutes, you should call the Head of Platform, Dana Mizrahi [1].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.0328
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.0315
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.031
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.0303
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.018,
+    "total_s": 1.45
+  },
+  {
+    "q": 15,
+    "question": "Who do I escalate to if the secondary on-call doesn't answer?",
+    "mode": "semantic",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "If the secondary on-call does not answer within 15 minutes, you should call the Head of Platform, Dana Mizrahi [1].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.6297
+      },
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 0.5827
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.5706
+      },
+      {
+        "source": "meeting-notes-2026-11-q4-planning.md",
+        "page": null,
+        "score": 0.5587
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.01,
+    "total_s": 0.8
+  },
+  {
+    "q": 15,
+    "question": "Who do I escalate to if the secondary on-call doesn't answer?",
+    "mode": "keyword",
+    "rank": 1,
+    "retrieval_scored": true,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "If the secondary on-call does not answer within 15 minutes, you should call the Head of Platform, Dana Mizrahi [1].",
+    "retrieved": [
+      {
+        "source": "oncall-runbook.md",
+        "page": null,
+        "score": 3.3916
+      },
+      {
+        "source": "security-training.pdf",
+        "page": 1,
+        "score": 1.0241
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.0164
+      },
+      {
+        "source": "product-faq.md",
+        "page": null,
+        "score": 0.9258
+      }
+    ],
+    "cited": [
+      "oncall-runbook.md"
+    ],
+    "retrieval_s": 0.002,
+    "total_s": 1.18
+  },
+  {
+    "q": 15,
+    "question": "Who do I escalate to if the secondary on-call doesn't answer?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "dana"
+    ],
+    "answer": "To give you the best advice, I need a little more context. **Who are you trying to reach, and what is the situation?**\n\nThe escalation path depends entirely on the system, team, or process you are dealing with.\n\nHere are the most common scenarios and what you should generally do:\n\n### 1. If this is a **Technical/IT Incident** (e.g., a system is down):\n\n*   **Check the Runbook/Playbook:** The first place to look is the official documentation for the system. It should have a clear escalation matrix.\n*   **Call the Primary Escalation Point:** If the secondary on-call fails, you usually escalate to the **Tertiary On-Call** (if one exists) or the **Team Lead/Manager** for that system.\n*   **Use a Dedicated Incident Management Channel:** If your company uses a tool like PagerDuty, OpsGenie, or a dedicated Slack channel, there is usually a \"break glass\" or \"escalate to manager\" button within that system.\n\n### 2. If this is a **Business/Process Issue** (e.g., a client issue, billing problem):\n\n*   **Escalate to the Manager/Supervisor:** If the secondary contact is a peer or junior resource, you escalate to their direct manager.\n*   **Escalate to the Department Head:** If the issue is high-priority and requires executive attention, you go up the chain to the Director or VP level responsible for that department.\n*   **Use a Different Communication Channel:** If calling isn't working, try sending an urgent email, or if appropriate, contacting a different department that might have visibility into the issue.\n\n### 3. If this is a **General Emergency/Safety Issue:**\n\n*   **Call Emergency Services:** If there is immediate danger to life or property, **call 911 (or your local emergency number)** immediately, regardless of who you were supposed to contact.\n\n***\n\n**To get a specific answer, please tell me:**\n\n1.  **What is the problem?** (e.g., \"The main database is down,\" or \"I can't get approval for a vendor contract.\")\n2.  **What team or system is this related to?**\n3.  **What communication methods have you already tried?** (e.g., \"I called their cell phone and left a voicemail.\")",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 8.64
+  },
+  {
+    "q": 16,
+    "question": "What's the dog policy in the office?",
+    "mode": "hybrid",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "I don't know based on the documents.",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.0323
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.0318
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 0.0315
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.0312
+      }
+    ],
+    "cited": [],
+    "retrieval_s": 0.021,
+    "total_s": 1.41
+  },
+  {
+    "q": 16,
+    "question": "What's the dog policy in the office?",
+    "mode": "semantic",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "I don't know based on the documents.",
+    "retrieved": [
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.6194
+      },
+      {
+        "source": "it-security-policy.md",
+        "page": null,
+        "score": 0.5928
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 0.5873
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 0.5846
+      }
+    ],
+    "cited": [],
+    "retrieval_s": 0.009,
+    "total_s": 0.83
+  },
+  {
+    "q": 16,
+    "question": "What's the dog policy in the office?",
+    "mode": "keyword",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": true,
+    "missing_facts": [],
+    "answer": "I don't know based on the documents.",
+    "retrieved": [
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.6863
+      },
+      {
+        "source": "expense-policy.md",
+        "page": null,
+        "score": 1.2072
+      },
+      {
+        "source": "employee-handbook.md",
+        "page": null,
+        "score": 1.0142
+      },
+      {
+        "source": "onboarding-guide.md",
+        "page": null,
+        "score": 1.0018
+      }
+    ],
+    "cited": [],
+    "retrieval_s": 0.004,
+    "total_s": 1.41
+  },
+  {
+    "q": 16,
+    "question": "What's the dog policy in the office?",
+    "mode": "no-rag",
+    "rank": null,
+    "retrieval_scored": false,
+    "correct": false,
+    "missing_facts": [
+      "don'?t know|do not know|not (?:mention|cover|contain|includ|specif|provid|address)|no information"
+    ],
+    "answer": "I do not have access to the specific policies of your office. To find out the dog policy, you will need to check one of the following sources:\n\n* **Your Employee Handbook:** This is usually the most reliable place for official company policies.\n* **Your Direct Manager or HR Department:** They will have the most up-to-date information.\n* **Office Signage or Intranet:** Sometimes policies are posted in common areas or on the company's internal website.\n\nCould you provide more context about where this office is located or what company it belongs to? If you can provide that, I might be able to give you more general advice, but I cannot know the specific rules.",
+    "retrieved": [],
+    "cited": [],
+    "retrieval_s": 0.0,
+    "total_s": 2.45
+  }
+]
